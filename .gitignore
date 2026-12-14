@@ -1,0 +1,77 @@
+# Build outputs, caches & temporary files
+__pycache__/
+*.pyc
+*.log
+*.tmp
+.DS_Store
+*.o
+*.d
+*.lst
+*.bin
+*.hex
+*.elf
+*.map
+*.apk
+*.aab
+*.pdf
+*.docx
+
+# Local IDE, agent & development artifacts (preserved locally, never tracked)
+.vscode/
+.agents/
+.idea/
+docs/
+reports/
+skills/
+tests/
+release/
+evidence/
+CAN_PROTOCOL_SPEC.md
+PROJECT_ARCHITECTURE.md
+
+# ESP32 / PlatformIO
+SMART_CAR_ESP32/.pio/
+SMART_CAR_ESP32/.vscode/
+SMART_CAR_ESP32/compile_commands.json
+SMART_CAR_ESP32/*.code-workspace
+SMART_CAR_ESP32/reports/
+SMART_CAR_ESP32/tests/
+SMART_CAR_ESP32/test/
+SMART_CAR_ESP32/voice_deadline_ms
+SMART_CAR_ESP32/voice_session
+
+# STM32
+SMART_CAR_STM32/.vscode/
+SMART_CAR_STM32/.mxproject
+SMART_CAR_STM32/build/
+SMART_CAR_STM32/reports/
+SMART_CAR_STM32/tests/
+SMART_CAR_STM32/tools/
+
+# Android / Gradle / large offline ASR binary blobs
+SMART_CAR_ANDROID/.gradle/
+SMART_CAR_ANDROID/.idea/
+SMART_CAR_ANDROID/local.properties
+SMART_CAR_ANDROID/app/build/
+SMART_CAR_ANDROID/app/libs/*.aar
+SMART_CAR_ANDROID/app/src/main/assets/model/
+SMART_CAR_ANDROID/app/src/main/assets/sherpa-vi-30m/
+SMART_CAR_ANDROID/app/src/test/
+SMART_CAR_ANDROID/tests/
+SMART_CAR_ANDROID/Task
+
+# Web_controller (keep only production source, dist, and bundle-for-esp32.js)
+Web_controller/node_modules/
+Web_controller/.local-https/
+Web_controller/dist-dev/
+Web_controller/docs/
+Web_controller/screenshots/
+Web_controller/tools/
+Web_controller/tests/*
+!Web_controller/tests/bundle-for-esp32.js
+Web_controller/dev-https-proxy.mjs
+Web_controller/prepare-dev-https-cert.sh
+Web_controller/measure_idle.mjs
+Web_controller/measure_tel2.mjs
+Web_controller/node
+Web_controller/smart-car-web-controller@1.0.0

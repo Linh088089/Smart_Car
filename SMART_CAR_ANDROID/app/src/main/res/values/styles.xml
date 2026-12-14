@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SmartCar" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#00A6A6</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

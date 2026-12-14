@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Hệ thống điều khiển xe mô hình thông minh tích hợp điều khiển thủ công và giọng nói - Đồ án 2">
+  <meta name="theme-color" content="#07090E">
+  <title>SMART CAR CONTROL SYSTEM | Automotive Cockpit</title>
+
+  <!-- Typography: Web fonts with local system fallbacks -->
+
+  <!-- Design System & Component Styles -->
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/cockpit.css">
+  <link rel="stylesheet" href="src/styles/responsive.css">
+</head>
+<body>
+  <!-- Header Bar Mount -->
+  <div id="mountHeader"></div>
+
+  <!-- Mobile Tab Switcher Bar (< 992px) -->
+  <nav class="mobile-tab-bar" aria-label="Mobile Navigation">
+    <button class="mobile-tab-btn active" data-tab="tabControls">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 8 8 12 12 16 12 8"/></svg>
+      <span>ĐIỀU KHIỂN XE</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="tabMissions">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      <span>GIỌNG NÓI & 5M</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="tabDiagnostics">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>NHẬT KÝ & LOGS</span>
+    </button>
+  </nav>
+
+  <!-- Main Cockpit Dashboard Grid -->
+  <main class="cockpit-grid">
+    <!-- COLUMN 1: Telemetry & Vehicle Chassis -->
+    <div id="colLeft" class="cockpit-column" style="display:flex; flex-direction:column; gap:var(--space-3);">
+      <div id="mountTelemetry"></div>
+      <div id="mountCarView"></div>
+    </div>
+
+    <!-- COLUMN 2: Steering, Manual D-Pad & Emergency Stop -->
+    <div id="colCenter" class="cockpit-column" style="display:flex; flex-direction:column; gap:var(--space-3);">
+      <div id="mountSteering"></div>
+      <div id="mountManualPad"></div>
+      <div id="mountSafety"></div>
+    </div>
+
+    <!-- COLUMN 3: Voice & Logs -->
+    <div id="colRight" class="cockpit-column" style="display:flex; flex-direction:column; gap:var(--space-3);">
+      <div id="mountVoice"></div>
+      <div id="mountLogs"></div>
+    </div>
+  </main>
+
+  <div id="mobileEstopDock" class="mobile-estop-dock" aria-label="Emergency stop"></div>
+
+  <!-- Application Bootstrap -->
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

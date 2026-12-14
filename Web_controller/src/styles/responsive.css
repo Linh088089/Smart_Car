@@ -1,0 +1,310 @@
+/* ==========================================================================
+   SMART CAR CONTROL SYSTEM — RESPONSIVE BREAKPOINTS (ROUND 2 FINAL POLISH)
+   ========================================================================== */
+
+/* Laptop & Medium Screens (< 1366px) */
+@media (max-width: 1366px) {
+  .cockpit-header {
+    height: 54px;
+    padding: 0 var(--space-4);
+  }
+
+  .cockpit-grid {
+    grid-template-columns: 280px 1fr 300px;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .cockpit-card {
+    padding: 10px 12px;
+  }
+
+  .gauge-svg {
+    width: 190px;
+    height: 150px;
+  }
+
+  .gauge-speed-val {
+    font-size: 2.2rem;
+  }
+
+  .car-svg {
+    width: 140px;
+    height: 200px;
+  }
+
+  .car-view-container {
+    min-height: 200px;
+  }
+
+  .dpad-grid {
+    grid-template-columns: repeat(3, 66px);
+    grid-template-rows: repeat(3, 66px);
+    gap: 6px;
+  }
+
+  .dpad-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .btn-estop {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .system-log-terminal {
+    height: clamp(260px, calc(100vh - 330px), 600px);
+    font-size: 12px;
+  }
+}
+
+/* Tablet & Compact Viewports (< 992px) */
+@media (max-width: 992px) {
+  .cockpit-header {
+    height: 52px;
+    padding: 0 var(--space-3);
+  }
+
+  .status-pill span.pill-text {
+    display: none;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  /* Show Mobile Cockpit Tab Bar */
+  .mobile-tab-bar {
+    display: flex;
+  }
+
+  .cockpit-grid {
+    display: block;
+    padding: 8px;
+  }
+
+  .cockpit-tab-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cockpit-tab-panel.active {
+    display: flex;
+  }
+
+  .dpad-grid {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+    gap: 8px;
+  }
+
+  .btn-estop {
+    padding: 14px;
+    font-size: var(--text-md);
+  }
+}
+
+/* Mobile Devices (< 768px) — Ergonomic Single-Thumb Reach */
+@media (max-width: 768px) {
+  .cockpit-header {
+    height: 50px;
+    padding: 0 8px;
+  }
+
+  .brand-title {
+    font-size: 12px;
+  }
+
+  .brand-badge {
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+
+  .header-status-group {
+    gap: 4px;
+  }
+
+  .status-pill {
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  .battery-pill {
+    padding: 2px 6px;
+    font-size: 9px;
+  }
+
+  #txtBatteryPct {
+    display: none;
+  }
+
+  /* Compact Telemetry & Chassis on Mobile: 2-column hero row */
+  .mobile-hero-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .mobile-hero-row .cockpit-card {
+    padding: 8px;
+  }
+
+  .mobile-hero-row .gauge-svg {
+    width: 140px;
+    height: 110px;
+  }
+
+  .mobile-hero-row .gauge-speed-val {
+    font-size: 1.6rem;
+  }
+
+  .mobile-hero-row .car-svg {
+    width: 100px;
+    height: 140px;
+  }
+
+  .mobile-hero-row .car-view-container {
+    min-height: 140px;
+  }
+
+  .mobile-hero-row .telemetry-row {
+    display: none; /* Hide sub-cells in compact mobile header row */
+  }
+
+  .dpad-grid {
+    grid-template-columns: repeat(3, 76px);
+    grid-template-rows: repeat(3, 76px);
+    gap: 6px;
+  }
+
+  .dpad-btn {
+    font-size: 11px;
+  }
+}
+
+/* Small Handhelds (< 390px) */
+@media (max-width: 390px) {
+  .cockpit-header {
+    padding: 0 4px;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .status-pill:not(:first-of-type) {
+    display: none;
+  }
+
+  .dpad-grid {
+    grid-template-columns: repeat(3, 68px);
+    grid-template-rows: repeat(3, 68px);
+    gap: 4px;
+  }
+
+  .dpad-btn {
+    font-size: 10px;
+  }
+
+  .dpad-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Touch-first emergency control stays reachable while scrolling or changing tabs. */
+.mobile-estop-dock { display: none; }
+
+@media (max-width: 992px) {
+  html, body { min-height: 100%; }
+  body { padding-top: env(safe-area-inset-top); padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .header-status-group { min-width: 0; }
+  .header-status-group .status-pill { display: flex; }
+  .status-pill span.pill-text { display: inline; font-size: 8px; letter-spacing: 0; }
+  .status-pill { gap: 4px; padding: 3px 5px; }
+  .mobile-tab-bar { top: calc(52px + env(safe-area-inset-top)); padding-bottom: 4px; }
+  .mobile-estop-dock {
+    display: block;
+    position: fixed;
+    z-index: 300;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 4px;
+    border: 1px solid rgba(255, 82, 82, 0.75);
+    border-radius: 12px;
+    background: rgba(7, 9, 14, 0.96);
+    box-shadow: 0 4px 24px rgba(0,0,0,.55);
+  }
+  .mobile-estop-dock .btn-estop {
+    min-height: 54px;
+    padding: 10px 16px;
+    font-size: 16px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .dpad-btn, .btn-preset-angle, #btnCenterSteer,
+  #btnArmVehicle, #btnDisarmVehicle, #btnClaimControl, #btnReleaseControl {
+    min-height: 44px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .dpad-grid { touch-action: none; overscroll-behavior: contain; }
+  #mountSteering, #mountManualPad, #mountSafety, #mountLogs { min-width: 0; }
+  #txtControlSession { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Smartphone landscape: steering, session/ARM state, and drive pad stay together. */
+@media (max-width: 992px) and (orientation: landscape) {
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); overflow-y: hidden; }
+  .cockpit-grid[data-mobile-tab="tabControls"] {
+    display: grid !important;
+    grid-template-columns: minmax(150px, .85fr) minmax(220px, 1fr) minmax(280px, 1.25fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+    height: calc(100vh - env(safe-area-inset-top) - 52px - 42px - 70px - env(safe-area-inset-bottom));
+    height: calc(100svh - env(safe-area-inset-top) - 52px - 42px - 70px - env(safe-area-inset-bottom));
+    min-height: 0;
+    padding: 6px max(8px, env(safe-area-inset-left)) 6px max(8px, env(safe-area-inset-right));
+    overflow: hidden;
+  }
+  .cockpit-grid[data-mobile-tab="tabControls"] #colLeft,
+  .cockpit-grid[data-mobile-tab="tabControls"] #colRight { display: none !important; }
+  .cockpit-grid[data-mobile-tab="tabControls"] #colCenter { display: contents !important; }
+  #mountSteering { grid-column: 1; grid-row: 1; }
+  #mountSafety { grid-column: 2; grid-row: 1; }
+  #mountManualPad { grid-column: 3; grid-row: 1; }
+  #mountSteering, #mountSafety, #mountManualPad { min-height: 0; overflow: auto; }
+  #mountSteering .cockpit-card, #mountSafety .cockpit-card, #mountManualPad .cockpit-card {
+    height: 100%; min-height: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain;
+  }
+  #mountSteering .card-header, #mountManualPad .card-header, #mountSafety .card-header { margin-bottom: 5px; padding-bottom: 4px; }
+  #mountSteering .btn-preset-angle:nth-child(2), #mountSteering .btn-preset-angle:nth-child(4) { display: none; }
+  #mountSteering .cockpit-slider-container { gap: 7px; }
+  #mountSteering .cockpit-slider-container > div:last-child { margin-top: 2px !important; }
+  #mountSafety #txtRealTelemetry, #mountSafety .area-safety > div > div:last-child { display: none; }
+  #mountSafety #txtArmReadiness { font-size: 10px !important; }
+  #mountSafety #txtControlSession { font-size: 10px !important; }
+  #mountSafety #faultClearPanel, #mountSafety #estopAlertBox { max-height: 92px; overflow: auto; }
+  #mountManualPad .dpad-container { height: calc(100% - 26px); min-height: 0; justify-content: space-between; }
+  #mountManualPad .dpad-grid {
+    width: 100%; flex: 1; grid-template-columns: repeat(3, minmax(56px, 1fr));
+    grid-template-rows: repeat(3, minmax(40px, 1fr)); gap: 5px; min-height: 150px;
+  }
+  #mountManualPad .dpad-btn { min-height: 44px; font-size: 12px; }
+  #mountManualPad .dpad-btn svg { width: 24px; height: 24px; }
+  #mountManualPad .cockpit-slider-container { flex: 0 0 auto; }
+}
+
+/* Portrait remains scrollable; retain the permanent E-STOP dock above the safe area. */
+@media (max-width: 992px) and (orientation: portrait) {
+  body { overflow-y: auto; }
+  .cockpit-grid { padding-bottom: 12px; }
+  .mobile-estop-dock .btn-estop { min-height: 58px; }
+}
